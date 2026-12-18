@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_knowledge_reader" model="res.groups">
+        <field name="name">Knowledge Reader</field>
+    </record>
+    <record id="group_knowledge_author" model="res.groups">
+        <field name="name">Knowledge Author</field>
+        <field name="implied_ids" eval="[(4, ref('group_knowledge_reader'))]"/>
+    </record>
+    <record id="group_knowledge_reviewer" model="res.groups">
+        <field name="name">Knowledge Reviewer</field>
+        <field name="implied_ids" eval="[(6, 0, [ref('group_knowledge_reader')])]"/>
+    </record>
+</odoo>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_knowledge_reader" model="ir.rule">
+        <field name="name">Reader: Published Articles</field>
+        <field name="model_id" ref="model_erp_knowledge_article"/>
+        <field name="groups" eval="[(4, ref('group_knowledge_reader'))]"/>
+        <field name="domain_force">[('state', '=', 'published'), ('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_knowledge_author_read" model="ir.rule">
+        <field name="name">Author: Read Own Articles</field>
+        <field name="model_id" ref="model_erp_knowledge_article"/>
+        <field name="groups" eval="[(4, ref('group_knowledge_author'))]"/>
+        <field name="domain_force">[('author_id', '=', user.id), ('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_knowledge_author_write" model="ir.rule">
+        <field name="name">Author: Edit Own Draft Articles</field>
+        <field name="model_id" ref="model_erp_knowledge_article"/>
+        <field name="groups" eval="[(4, ref('group_knowledge_author'))]"/>
+        <field name="domain_force">[('author_id', '=', user.id), ('state', '=', 'draft'), ('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_knowledge_author_create" model="ir.rule">
+        <field name="name">Author: Create Own Articles</field>
+        <field name="model_id" ref="model_erp_knowledge_article"/>
+        <field name="groups" eval="[(4, ref('group_knowledge_author'))]"/>
+        <field name="domain_force">[('author_id', '=', user.id), ('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_knowledge_reviewer" model="ir.rule">
+        <field name="name">Reviewer: Company Articles</field>
+        <field name="model_id" ref="model_erp_knowledge_article"/>
+        <field name="groups" eval="[(4, ref('group_knowledge_reviewer'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>
