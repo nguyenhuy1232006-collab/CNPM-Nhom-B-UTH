@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_knowledge_reader,knowledge.reader,model_erp_knowledge_article,group_knowledge_reader,1,0,0,0
+access_knowledge_author,knowledge.author,model_erp_knowledge_article,group_knowledge_author,1,1,1,0
+access_knowledge_reviewer,knowledge.reviewer,model_erp_knowledge_article,group_knowledge_reviewer,1,1,0,0
