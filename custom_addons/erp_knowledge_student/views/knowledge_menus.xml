@@ -1,0 +1,6 @@
+﻿<odoo>
+    <menuitem id="menu_knowledge_root"
+              name="Knowledge"
+              groups="group_knowledge_viewer"
+              sequence="25"/>
+</odoo>
