@@ -10,6 +10,8 @@
         "security/knowledge_security.xml",
         "security/ir.model.access.csv",
         "security/rules.xml",
+        "security/od15_rules.xml",
+        "views/knowledge_views.xml",
         "views/knowledge_menus.xml",
         "data/knowledge_data.xml",
     ],

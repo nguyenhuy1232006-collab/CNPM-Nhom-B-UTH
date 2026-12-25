@@ -1,0 +1,104 @@
+<odoo>
+    <data noupdate="0">
+
+        <!-- Topic: isolate by company -->
+        <record id="rule_od15_topic_company" model="ir.rule">
+            <field name="name">OD15 Topic Company Isolation</field>
+            <field name="model_id" ref="model_erp_knowledge_topic"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <!-- Article: company scope or own article -->
+        <record id="rule_od15_article_scope" model="ir.rule">
+            <field name="name">OD15 Article Scope Isolation</field>
+            <field name="model_id" ref="model_erp_knowledge_article"/>
+            <field name="domain_force">['&amp;', ('company_id', 'in', company_ids), '|', ('scope', '=', 'company'), ('owner_id', '=', user.id)]</field>
+        </record>
+
+        <!-- Reader: published articles with current version -->
+        <record id="rule_od15_article_reader" model="ir.rule">
+            <field name="name">OD15 Reader Published Articles</field>
+            <field name="model_id" ref="model_erp_knowledge_article"/>
+            <field name="groups" eval="[(4, ref('group_knowledge_reader'))]"/>
+            <field name="domain_force">[('state', '=', 'published'), ('current_version_id.state', '=', 'current')]</field>
+        </record>
+
+        <!-- Author: own articles -->
+        <record id="rule_od15_article_author" model="ir.rule">
+            <field name="name">OD15 Author Own Articles</field>
+            <field name="model_id" ref="model_erp_knowledge_article"/>
+            <field name="groups" eval="[(4, ref('group_knowledge_author'))]"/>
+            <field name="domain_force">[('owner_id', '=', user.id)]</field>
+        </record>
+
+        <!-- Version: follow parent article scope -->
+        <record id="rule_od15_version_scope" model="ir.rule">
+            <field name="name">OD15 Version Scope Isolation</field>
+            <field name="model_id" ref="model_erp_knowledge_article_version"/>
+            <field name="domain_force">['&amp;', ('company_id', 'in', company_ids), '|', ('article_id.scope', '=', 'company'), ('article_id.owner_id', '=', user.id)]</field>
+        </record>
+
+        <!-- Reader: current versions of published articles -->
+        <record id="rule_od15_version_reader" model="ir.rule">
+            <field name="name">OD15 Reader Current Versions</field>
+            <field name="model_id" ref="model_erp_knowledge_article_version"/>
+            <field name="groups" eval="[(4, ref('group_knowledge_reader'))]"/>
+            <field name="domain_force">[('state', '=', 'current'), ('article_id.state', '=', 'published')]</field>
+        </record>
+
+        <!-- Author: versions of own articles -->
+        <record id="rule_od15_version_author" model="ir.rule">
+            <field name="name">OD15 Author Own Versions</field>
+            <field name="model_id" ref="model_erp_knowledge_article_version"/>
+            <field name="groups" eval="[(4, ref('group_knowledge_author'))]"/>
+            <field name="domain_force">[('article_id.owner_id', '=', user.id)]</field>
+        </record>
+
+
+        <!-- Review requests: company isolation -->
+        <record id="rule_od15_review_company" model="ir.rule">
+            <field name="name">OD15 Review Company Isolation</field>
+            <field name="model_id" ref="model_erp_knowledge_review_request"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <!-- Authors: only their own submissions -->
+        <record id="rule_od15_review_author" model="ir.rule">
+            <field name="name">OD15 Author Own Review Requests</field>
+            <field name="model_id" ref="model_erp_knowledge_review_request"/>
+            <field name="groups" eval="[(4, ref('group_knowledge_author'))]"/>
+            <field name="domain_force">[('submitter_id', '=', user.id)]</field>
+        </record>
+
+        <!-- Editors: unclaimed requests or requests assigned to them -->
+        <record id="rule_od15_review_editor" model="ir.rule">
+            <field name="name">OD15 Editor Review Queue</field>
+            <field name="model_id" ref="model_erp_knowledge_review_request"/>
+            <field name="groups" eval="[(4, ref('group_knowledge_editor'))]"/>
+            <field name="domain_force">['|', ('reviewer_id', '=', False), ('reviewer_id', '=', user.id)]</field>
+        </record>
+
+        <!-- Tags: company isolation -->
+        <record id="rule_od15_tag_company" model="ir.rule">
+            <field name="name">OD15 Tag Company Isolation</field>
+            <field name="model_id" ref="model_erp_knowledge_tag"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <!-- References: follow article visibility -->
+        <record id="rule_od15_reference_scope" model="ir.rule">
+            <field name="name">OD15 Reference Article Scope</field>
+            <field name="model_id" ref="model_erp_knowledge_reference"/>
+            <field name="domain_force">['&amp;', '&amp;', ('company_id', 'in', company_ids), '|', ('article_id.scope', '=', 'company'), ('article_id.owner_id', '=', user.id), '|', '&amp;', ('article_id.state', '=', 'published'), ('article_id.current_version_id.state', '=', 'current'), ('article_id.owner_id', '=', user.id)]</field>
+        </record>
+
+
+        <!-- Audit log: managers can read records in their allowed companies -->
+        <record id="rule_od15_audit_company" model="ir.rule">
+            <field name="name">OD15 Audit Log Company Isolation</field>
+            <field name="model_id" ref="model_erp_knowledge_audit_log"/>
+            <field name="groups" eval="[(4, ref('group_knowledge_manager'))]"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+    </data>
+</odoo>
