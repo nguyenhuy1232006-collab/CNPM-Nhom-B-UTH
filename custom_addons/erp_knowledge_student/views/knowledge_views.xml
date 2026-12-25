@@ -1,0 +1,504 @@
+<odoo>
+    <!-- TOPIC -->
+    <record id="view_knowledge_topic_list" model="ir.ui.view">
+        <field name="name">erp.knowledge.topic.list</field>
+        <field name="model">erp.knowledge.topic</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="parent_id"/>
+                <field name="active"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_knowledge_topic_form" model="ir.ui.view">
+        <field name="name">erp.knowledge.topic.form</field>
+        <field name="model">erp.knowledge.topic</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="parent_id"/>
+                        <field name="sequence"/>
+                        <field name="active"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                    <group>
+                        <field name="description"/>
+                    </group>
+                    <notebook>
+                        <page string="Subtopics">
+                            <field name="child_ids">
+                                <list editable="bottom">
+                                    <field name="sequence"/>
+                                    <field name="name"/>
+                                    <field name="code"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_knowledge_topic_search" model="ir.ui.view">
+        <field name="name">erp.knowledge.topic.search</field>
+        <field name="model">erp.knowledge.topic</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                    <filter name="parent" string="Parent Topic" context="{'group_by': 'parent_id'}"/>
+
+            </search>
+        </field>
+    </record>
+
+    <!-- ARTICLE -->
+    <record id="view_knowledge_article_list" model="ir.ui.view">
+        <field name="name">erp.knowledge.article.list</field>
+        <field name="model">erp.knowledge.article</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="topic_id"/>
+                <field name="owner_id"/>
+                <field name="scope"/>
+                <field name="state"/>
+                <field name="current_version_id"/>
+                <field name="write_date"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_knowledge_article_form" model="ir.ui.view">
+        <field name="name">erp.knowledge.article.form</field>
+        <field name="model">erp.knowledge.article</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="topic_id"/>
+                            <field name="parent_id"/>
+                            <field name="tag_ids" widget="many2many_tags"/>
+                        </group>
+                        <group>
+                            <field name="owner_id"/>
+                            <field name="author_id"/>
+                            <field name="scope"/>
+                            <field name="state" readonly="1"/>
+                            <field name="current_version_id" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Legacy Content">
+                            <field name="content"/>
+                            <field name="source_reference"/>
+                        </page>
+                        <page string="Archive Information">
+                            <group>
+                                <field name="archived_at"/>
+                                <field name="archive_reason"/>
+                                <field name="replacement_article_id"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_knowledge_article_search" model="ir.ui.view">
+        <field name="name">erp.knowledge.article.search</field>
+        <field name="model">erp.knowledge.article</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="topic_id"/>
+                <field name="owner_id"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="published" string="Published" domain="[('state', '=', 'published')]"/>
+                <filter name="archived" string="Archived" domain="[('state', '=', 'archived')]"/>
+                    <filter name="topic" string="Topic" context="{'group_by': 'topic_id'}"/>
+                    <filter name="scope" string="Scope" context="{'group_by': 'scope'}"/>
+                    <filter name="state" string="Status" context="{'group_by': 'state'}"/>
+
+            </search>
+        </field>
+    </record>
+
+    <!-- ARTICLE VERSION -->
+    <record id="view_knowledge_version_list" model="ir.ui.view">
+        <field name="name">erp.knowledge.article.version.list</field>
+        <field name="model">erp.knowledge.article.version</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="article_id"/>
+                <field name="version_no"/>
+                <field name="title_snapshot"/>
+                <field name="state"/>
+                <field name="submitted_by"/>
+                <field name="reviewer_id"/>
+                <field name="published_at"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_knowledge_version_form" model="ir.ui.view">
+        <field name="name">erp.knowledge.article.version.form</field>
+        <field name="model">erp.knowledge.article.version</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit_for_review" type="object"
+                            string="Submit for Review" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_restore_as_new_revision" type="object"
+                            string="Restore as New Revision"
+                            invisible="state in ('draft', 'pending_review')"
+                            confirm="Create a new draft from this version?"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,pending_review,current,historical,rejected"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="article_id"/>
+                            <field name="version_no"/>
+                            <field name="title_snapshot"/>
+                            <field name="change_reason"/>
+                        </group>
+                        <group>
+                            <field name="submitted_by"/>
+                            <field name="submitted_at"/>
+                            <field name="reviewer_id"/>
+                            <field name="reviewed_at"/>
+                            <field name="approved_by"/>
+                            <field name="published_at"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Markdown Content">
+                            <field name="content_markdown" widget="text"
+                                   readonly="state != 'draft'"/>
+                        </page>
+                        <page string="Rendered Content">
+                            <field name="content_html" readonly="1"/>
+                        </page>
+                        <page string="Diff">
+                            <field name="diff_text" readonly="1" nolabel="1"/>
+                        </page>
+                        <page string="Review">
+                            <field name="review_reason" readonly="1"/>
+                            <field name="snapshot_hash" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_knowledge_version_search" model="ir.ui.view">
+        <field name="name">erp.knowledge.article.version.search</field>
+        <field name="model">erp.knowledge.article.version</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="article_id"/>
+                <field name="title_snapshot"/>
+                <field name="version_no"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="pending" string="Pending Review" domain="[('state', '=', 'pending_review')]"/>
+                <filter name="current" string="Current" domain="[('state', '=', 'current')]"/>
+                <filter name="historical" string="Historical" domain="[('state', '=', 'historical')]"/>
+                    <filter name="article" string="Article" context="{'group_by': 'article_id'}"/>
+                    <filter name="state" string="Status" context="{'group_by': 'state'}"/>
+
+            </search>
+        </field>
+    </record>
+
+    <!-- REVIEW REQUEST -->
+    <record id="view_knowledge_review_list" model="ir.ui.view">
+        <field name="name">erp.knowledge.review.request.list</field>
+        <field name="model">erp.knowledge.review.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="article_id"/>
+                <field name="version_id"/>
+                <field name="submitter_id"/>
+                <field name="reviewer_id"/>
+                <field name="proposed_scope"/>
+                <field name="state"/>
+                <field name="submitted_at"/>
+                <field name="decided_at"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_knowledge_review_form" model="ir.ui.view">
+        <field name="name">erp.knowledge.review.request.form</field>
+        <field name="model">erp.knowledge.review.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_claim" type="object"
+                            string="Claim Review" class="btn-primary"
+                            invisible="state != 'pending' or reviewer_id"/>
+                    <button name="action_approve" type="object"
+                            string="Approve" class="btn-primary"
+                            invisible="state != 'pending' or not reviewer_id"/>
+                    <button name="action_open_reject_wizard" type="object"
+                            string="Reject"
+                            invisible="state != 'pending' or not reviewer_id"/>
+                    <button name="action_cancel" type="object"
+                            string="Cancel" invisible="state != 'pending'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="pending,approved,rejected,cancelled"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="article_id"/>
+                            <field name="version_id"/>
+                            <field name="submitter_id"/>
+                            <field name="reviewer_id"/>
+                        </group>
+                        <group>
+                            <field name="submitted_scope"/>
+                            <field name="proposed_scope"/>
+                            <field name="submitted_at"/>
+                            <field name="decided_at"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="decision_reason"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_knowledge_review_search" model="ir.ui.view">
+        <field name="name">erp.knowledge.review.request.search</field>
+        <field name="model">erp.knowledge.review.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="article_id"/>
+                <field name="submitter_id"/>
+                <field name="reviewer_id"/>
+                <filter name="pending" string="Pending" domain="[('state', '=', 'pending')]"/>
+                <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <filter name="rejected" string="Rejected" domain="[('state', '=', 'rejected')]"/>
+                    <filter name="reviewer" string="Reviewer" context="{'group_by': 'reviewer_id'}"/>
+                    <filter name="state" string="Status" context="{'group_by': 'state'}"/>
+
+            </search>
+        </field>
+    </record>
+
+    <!-- TAG -->
+    <record id="view_knowledge_tag_list" model="ir.ui.view">
+        <field name="name">erp.knowledge.tag.list</field>
+        <field name="model">erp.knowledge.tag</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="description"/>
+                <field name="active"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_knowledge_tag_form" model="ir.ui.view">
+        <field name="name">erp.knowledge.tag.form</field>
+        <field name="model">erp.knowledge.tag</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="active"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                    <field name="description"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_knowledge_tag_search" model="ir.ui.view">
+        <field name="name">erp.knowledge.tag.search</field>
+        <field name="model">erp.knowledge.tag</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- REFERENCE -->
+    <record id="view_knowledge_reference_list" model="ir.ui.view">
+        <field name="name">erp.knowledge.reference.list</field>
+        <field name="model">erp.knowledge.reference</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="article_id"/>
+                <field name="version_id"/>
+                <field name="reference_type"/>
+                <field name="name"/>
+                <field name="source_version"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_knowledge_reference_form" model="ir.ui.view">
+        <field name="name">erp.knowledge.reference.form</field>
+        <field name="model">erp.knowledge.reference</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="article_id"/>
+                        <field name="version_id"/>
+                        <field name="reference_type"/>
+                        <field name="name"/>
+                        <field name="source_version"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                    <group>
+                        <field name="attachment_id"/>
+                        <field name="target_url"/>
+                        <field name="target_model"/>
+                        <field name="target_res_id"/>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_knowledge_reference_search" model="ir.ui.view">
+        <field name="name">erp.knowledge.reference.search</field>
+        <field name="model">erp.knowledge.reference</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="article_id"/>
+                <field name="name"/>
+                <field name="reference_type"/>
+                <filter name="file" string="Files" domain="[('reference_type', '=', 'file')]"/>
+                <filter name="link" string="Links" domain="[('reference_type', '=', 'link')]"/>
+                    <filter name="type" string="Type" context="{'group_by': 'reference_type'}"/>
+                    <filter name="article" string="Article" context="{'group_by': 'article_id'}"/>
+
+            </search>
+        </field>
+    </record>
+
+    <!-- REVIEW REJECTION WIZARD -->
+    <record id="view_knowledge_review_reject_wizard_form" model="ir.ui.view">
+        <field name="name">erp.knowledge.review.reject.wizard.form</field>
+        <field name="model">erp.knowledge.review.reject.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reject Review Request">
+                <group>
+                    <field name="review_request_id"/>
+                    <field name="reason" placeholder="Enter the reason for rejection..."/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object"
+                            string="Confirm Rejection" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- AUDIT LOG -->
+    <record id="view_knowledge_audit_list" model="ir.ui.view">
+        <field name="name">erp.knowledge.audit.log.list</field>
+        <field name="model">erp.knowledge.audit.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="event_at"/>
+                <field name="event_type"/>
+                <field name="actor_id"/>
+                <field name="model_name"/>
+                <field name="record_res_id"/>
+                <field name="operation"/>
+                <field name="company_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_knowledge_audit_form" model="ir.ui.view">
+        <field name="name">erp.knowledge.audit.log.form</field>
+        <field name="model">erp.knowledge.audit.log</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="event_at"/>
+                            <field name="event_type"/>
+                            <field name="actor_id"/>
+                            <field name="operation"/>
+                        </group>
+                        <group>
+                            <field name="model_name"/>
+                            <field name="record_res_id"/>
+                            <field name="correlation_id"/>
+                            <field name="company_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Before">
+                            <field name="before_snapshot"/>
+                        </page>
+                        <page string="After">
+                            <field name="after_snapshot"/>
+                        </page>
+                        <page string="Reason">
+                            <field name="reason"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_knowledge_audit_search" model="ir.ui.view">
+        <field name="name">erp.knowledge.audit.log.search</field>
+        <field name="model">erp.knowledge.audit.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="event_type"/>
+                <field name="actor_id"/>
+                <field name="model_name"/>
+                <field name="record_res_id"/>
+                <field name="operation"/>
+                <filter name="recent" string="Newest First"
+                        domain="[]" context="{'order': 'event_at desc'}"/>
+                    <filter name="event_type" string="Event"
+                            context="{'group_by': 'event_type'}"/>
+                    <filter name="actor" string="Actor"
+                            context="{'group_by': 'actor_id'}"/>
+                    <filter name="operation" string="Operation"
+                            context="{'group_by': 'operation'}"/>
+
+            </search>
+        </field>
+    </record>
+
+</odoo>
