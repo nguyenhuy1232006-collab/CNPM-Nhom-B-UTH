@@ -98,32 +98,33 @@ class TestKnowledgeMF06(TransactionCase):
     # ------------------------------------------------------------------
     def test_08_tc_mf06_01_main_flow_proposed(self):
         """TC-MF06-01: Reader hỏi hợp lệ, có bài published đúng quyền -> proposed."""
-        self._require_model("erp.knowledge.ai.query")
+        self._require_model("erp.knowledge.ai.run")
+        self._require_model("erp.knowledge.ai.proposal")
 
     def test_09_tc_mf06_02_low_confidence_abstained(self):
         """TC-MF06-02 (A1): Điểm tin cậy dưới ngưỡng -> abstained."""
-        self._require_model("erp.knowledge.ai.query")
+        self._require_model("erp.knowledge.ai.run")
 
     def test_10_tc_mf06_03_idempotency_key_deduplication(self):
         """TC-MF06-03 (A2): Gửi trùng idempotency_key -> không tạo job mới."""
-        self._require_model("erp.knowledge.ai.query")
+        self._require_model("erp.knowledge.ai.run")
 
     def test_11_tc_mf06_04_insufficient_source(self):
         """TC-MF06-04 (E1): Không có bài nguồn hợp lệ -> insufficient_source."""
-        self._require_model("erp.knowledge.ai.query")
+        self._require_model("erp.knowledge.ai.run")
 
     def test_12_tc_mf06_05_ai_timeout_fallback_mf03(self):
         """TC-MF06-05 (E2): AI timeout/down/OOM -> fallback KNW-MF-03."""
-        self._require_model("erp.knowledge.ai.query")
+        self._require_model("erp.knowledge.ai.run")
 
     def test_13_tc_mf06_06_permission_revoked_in_queue_expired(self):
         """TC-MF06-06 (E3): Đổi quyền/nguồn khi đang queue -> expired."""
-        self._require_model("erp.knowledge.ai.query")
+        self._require_model("erp.knowledge.ai.run")
 
     def test_14_tc_mf06_07_concurrent_accept_conflict(self):
         """TC-MF06-07 (E4): Accept đồng thời trên cùng đề xuất -> conflict."""
-        self._require_model("erp.knowledge.ai.query")
+        self._require_model("erp.knowledge.ai.proposal")
 
     def test_15_article_model_acl_guard(self):
         """Đảm bảo model bài viết có áp dụng ACL cho Reader khi đã merge."""
-        self._require_model("erp.knowledge.article")
+        self._require_model("erp.knowledge.article")    
