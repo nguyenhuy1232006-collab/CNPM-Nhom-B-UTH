@@ -92,8 +92,8 @@ Luồng mô tả trường hợp chuẩn người đọc đặt câu hỏi và n
 
 ## 6. Ràng buộc Dữ liệu, Model & Bảo mật liên quan
 
-- **Models Odoo 19 tham gia:** `erp.knowledge.article`, `erp.knowledge.article.version`, `erp.knowledge.ai.query` / `proposal`, `erp.knowledge.audit.log`.
-- **Chuyển đổi trạng thái đề xuất AI:** `queued` → `processing` → `proposed` | `abstained` | `expired` (hoặc `fallback_mf03` khi AI lỗi; chặn `conflict` khi accept đồng thời).
+- **Models Odoo 19 tham gia:** `erp.knowledge.article`, `erp.knowledge.article.version`, `erp.knowledge.ai.run`, `erp.knowledge.ai.proposal`, `erp.knowledge.audit.log`.
+- **Chuyển đổi trạng thái đề xuất AI:** `queued` → `running` → `proposed` | `abstained` | `expired` (hoặc `fallback_mf03` khi AI lỗi; chặn `conflict` khi accept đồng thời).
 - **Quy tắc bảo mật & phân quyền bắt buộc:**
   1. **Không dùng `sudo()` để lách quyền:** Mọi bước nhận yêu cầu, chạy worker và trả kết quả đều phải kiểm tra `ACL`, `Record Rules`, `company_id` và `department` của `Reader`.
   2. **Chạy 100% nội bộ (`LOCAL-01`):** `Local AI Service` chỉ giao tiếp qua `internal_net`, không gửi dữ liệu tri thức ra API bên ngoài.
