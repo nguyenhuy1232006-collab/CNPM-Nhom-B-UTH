@@ -12,7 +12,7 @@
         <record id="rule_od15_article_scope" model="ir.rule">
             <field name="name">OD15 Article Scope Isolation</field>
             <field name="model_id" ref="model_erp_knowledge_article"/>
-            <field name="domain_force">['&amp;', ('company_id', 'in', company_ids), '|', ('scope', '=', 'company'), ('owner_id', '=', user.id)]</field>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
         </record>
 
         <!-- Reader: published articles with current version -->
@@ -31,11 +31,19 @@
             <field name="domain_force">[('owner_id', '=', user.id)]</field>
         </record>
 
+        <!-- Editor: articles with pending review requests -->
+        <record id="rule_od15_article_editor" model="ir.rule">
+            <field name="name">OD15 Editor Pending Review Articles</field>
+            <field name="model_id" ref="model_erp_knowledge_article"/>
+            <field name="groups" eval="[(4, ref('group_knowledge_editor'))]"/>
+            <field name="domain_force">[('review_request_ids', 'any', ['&amp;', ('state', '=', 'pending'), ('reviewer_id', '=', user.id)])]</field>
+        </record>
+
         <!-- Version: follow parent article scope -->
         <record id="rule_od15_version_scope" model="ir.rule">
             <field name="name">OD15 Version Scope Isolation</field>
             <field name="model_id" ref="model_erp_knowledge_article_version"/>
-            <field name="domain_force">['&amp;', ('company_id', 'in', company_ids), '|', ('article_id.scope', '=', 'company'), ('article_id.owner_id', '=', user.id)]</field>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
         </record>
 
         <!-- Reader: current versions of published articles -->
@@ -54,6 +62,14 @@
             <field name="domain_force">[('article_id.owner_id', '=', user.id)]</field>
         </record>
 
+
+        <!-- Editor: versions awaiting review -->
+        <record id="rule_od15_version_editor" model="ir.rule">
+            <field name="name">OD15 Editor Pending Review Versions</field>
+            <field name="model_id" ref="model_erp_knowledge_article_version"/>
+            <field name="groups" eval="[(4, ref('group_knowledge_editor'))]"/>
+            <field name="domain_force">[('state', '=', 'pending_review'), ('article_id.review_request_ids', 'any', ['&amp;', ('state', '=', 'pending'), ('reviewer_id', '=', user.id)])]</field>
+        </record>
 
         <!-- Review requests: company isolation -->
         <record id="rule_od15_review_company" model="ir.rule">
@@ -75,7 +91,7 @@
             <field name="name">OD15 Editor Review Queue</field>
             <field name="model_id" ref="model_erp_knowledge_review_request"/>
             <field name="groups" eval="[(4, ref('group_knowledge_editor'))]"/>
-            <field name="domain_force">['|', ('reviewer_id', '=', False), ('reviewer_id', '=', user.id)]</field>
+            <field name="domain_force">['&amp;', ('state', '=', 'pending'), '|', ('reviewer_id', '=', False), ('reviewer_id', '=', user.id)]</field>
         </record>
 
         <!-- Tags: company isolation -->
@@ -99,6 +115,33 @@
             <field name="model_id" ref="model_erp_knowledge_audit_log"/>
             <field name="groups" eval="[(4, ref('group_knowledge_manager'))]"/>
             <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <!-- Private articles: only the owner can access the article record. -->
+        <record id="rule_od15_article_private_owner" model="ir.rule">
+            <field name="name">OD15 Private Article Owner Only</field>
+            <field name="model_id" ref="model_erp_knowledge_article"/>
+            <field name="domain_force">['|', ('scope', '!=', 'private'), ('owner_id', '=', user.id)]</field>
+        </record>
+
+        <!-- Department access is restricted to owner until membership is implemented. -->
+        <record id="rule_od15_article_department_owner" model="ir.rule">
+            <field name="name">OD15 Department Article Temporary Owner Only</field>
+            <field name="model_id" ref="model_erp_knowledge_article"/>
+            <field name="domain_force">['|', ('scope', '!=', 'department'), ('owner_id', '=', user.id)]</field>
+        </record>
+
+        <!-- Versions inherit Private and Department restrictions from their article. -->
+        <record id="rule_od15_version_private_owner" model="ir.rule">
+            <field name="name">OD15 Private Version Owner Only</field>
+            <field name="model_id" ref="model_erp_knowledge_article_version"/>
+            <field name="domain_force">['|', ('article_id.scope', '!=', 'private'), ('article_id.owner_id', '=', user.id)]</field>
+        </record>
+
+        <record id="rule_od15_version_department_owner" model="ir.rule">
+            <field name="name">OD15 Department Version Temporary Owner Only</field>
+            <field name="model_id" ref="model_erp_knowledge_article_version"/>
+            <field name="domain_force">['|', ('article_id.scope', '!=', 'department'), ('article_id.owner_id', '=', user.id)]</field>
         </record>
     </data>
 </odoo>

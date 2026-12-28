@@ -94,6 +94,11 @@ class KnowledgeReviewRequest(models.Model):
             if proposed_scope not in ("private", "department", "company"):
                 raise ValidationError("Invalid proposed access scope.")
 
+            if proposed_scope == "private":
+                raise UserError(
+                    "Private articles do not enter the review queue."
+                )
+
             # Increment the article lock before capturing the submission snapshot.
             article._set_workflow_values({
                 "lock_version": article.lock_version + 1,
@@ -249,12 +254,16 @@ class KnowledgeReviewRequest(models.Model):
         if self.reviewer_id and self.reviewer_id != self.env.user:
             raise UserError("This request has already been claimed.")
 
-        self.version_id._set_workflow_values({
+        # Internal workflow update: Editor must not receive general
+        # write access to submitted versions.
+        self.version_id.sudo()._set_workflow_values({
             "reviewer_id": self.env.user.id,
         })
+
         result = super(KnowledgeReviewRequest, self).write({
             "reviewer_id": self.env.user.id,
         })
+
         self.env["erp.knowledge.audit.log"]._record_event(
             event_type="review_claimed",
             model_name=self._name,
@@ -410,7 +419,7 @@ class KnowledgeReviewRequest(models.Model):
 
     def action_cancel(self):
         self.ensure_one()
-        self.check_access("write")
+        self.check_access("read")
         self._lock_for_workflow()
         self._lock_article_for_workflow()
 
@@ -434,7 +443,10 @@ class KnowledgeReviewRequest(models.Model):
             "lock_version": self.article_id.lock_version + 1,
         })
 
-        result = super(KnowledgeReviewRequest, self).write({
+        result = super(
+            KnowledgeReviewRequest,
+            self.sudo(),
+        ).write({
             "state": "cancelled",
             "decided_at": fields.Datetime.now(),
         })

@@ -51,6 +51,11 @@ class KnowledgeArticle(models.Model):
         "parent_id",
         string="Child Articles",
     )
+    review_request_ids = fields.One2many(
+        "erp.knowledge.review.request",
+        "article_id",
+        string="Review Requests",
+    )
 
     owner_id = fields.Many2one(
         "res.users",
@@ -175,6 +180,7 @@ class KnowledgeArticle(models.Model):
             "author_id",
             "company_id",
             "state",
+            "scope",
             "current_version_id",
             "lock_version",
             "submitted_version_hash",

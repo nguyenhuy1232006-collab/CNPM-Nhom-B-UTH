@@ -3,6 +3,7 @@ import hashlib
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
+from .markdown_utils import render_markdown
 
 
 class KnowledgeArticleVersion(models.Model):
@@ -107,16 +108,16 @@ class KnowledgeArticleVersion(models.Model):
             old_text = ""
             if previous:
                 old_text = (
-                    f"# {previous.title_snapshot or ''}\\n"
+                    f"# {previous.title_snapshot or ''}\n"
                     f"{previous.content_markdown or ''}"
                 )
 
             new_text = (
-                f"# {version.title_snapshot or ''}\\n"
+                f"# {version.title_snapshot or ''}\n"
                 f"{version.content_markdown or ''}"
             )
 
-            version.diff_text = "\\n".join(difflib.unified_diff(
+            version.diff_text = "\n".join(difflib.unified_diff(
                 old_text.splitlines(),
                 new_text.splitlines(),
                 fromfile=f"version-{previous.version_no}" if previous else "empty",
@@ -290,7 +291,7 @@ class KnowledgeArticleVersion(models.Model):
                 )
 
             vals["snapshot_hash"] = expected_hash
-            vals["content_html"] = False
+            vals["content_html"] = render_markdown(content)
 
             # Review and publication metadata are system-managed.
             for field_name in (
@@ -362,7 +363,7 @@ class KnowledgeArticleVersion(models.Model):
                 record_vals["snapshot_hash"] = hashlib.sha256(
                     f"{title}\n{content}".encode("utf-8")
                 ).hexdigest()
-                record_vals["content_html"] = False
+                record_vals["content_html"] = render_markdown(content)
 
             super(KnowledgeArticleVersion, version).write(record_vals)
 
