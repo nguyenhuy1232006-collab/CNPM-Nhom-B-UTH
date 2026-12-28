@@ -1,0 +1,108 @@
+{
+  "manifest_version": "1.0.0",
+  "gate": "G1",
+  "card": "OD-19",
+  "created_date": "2026-12-23",
+  "compliance": ["DATA-01", "DATA-02", "DATA-03", "DATA-04", "LOCAL-01"],
+  "normalization": "UTF-8 NFC",
+  "fixed_seed": 42,
+  "double_annotation_ratio_min": 0.2,
+  "tasks": {
+    "KNW-AI-01": {
+      "name": "Semantic Knowledge Retrieval with Version & ACL",
+      "sources": [
+        {
+          "name": "MS MARCO Passage Ranking",
+          "url": "https://microsoft.github.io/msmarco/",
+          "version_or_snapshot": "v1.1 / checked 2026-12-23",
+          "license": "MIT / Microsoft Research Data License (non-commercial research)",
+          "pii_status": "public_non_pii_plus_redacted_synthetic"
+        },
+        {
+          "name": "BEIR Benchmark (FiQA / SciFact / NFCorpus)",
+          "url": "https://github.com/beir-cellar/beir",
+          "version_or_snapshot": "v2.0 / checked 2026-12-23",
+          "license": "Apache-2.0",
+          "pii_status": "public_non_pii"
+        },
+        {
+          "name": "Vietnamese Public Documentation & Internal Synthetic Knowledge Base (no PII)",
+          "url": "https://www.odoo.com/documentation/18.0/",
+          "version_or_snapshot": "v1.0 / checked 2026-12-23",
+          "license": "Internal project dataset / CC BY-NC-SA 3.0 (reference docs)",
+          "pii_status": "public_non_pii_and_synthetic_no_pii"
+        }
+      ],
+      "group_split_key": "query_source_id",
+      "split_ratio": { "train": 0.7, "val": 0.15, "test": 0.15 },
+      "min_requirements": {
+        "hard_negatives_ratio_min": 0.3,
+        "include_no_answer": true,
+        "include_cold_start": true,
+        "hard_cases_rq05": [
+          "revoked_article",
+          "conflicting_versions",
+          "vietnamese_no_diacritics",
+          "multi_intent_query",
+          "acl_changed"
+        ]
+      },
+      "required_fields": [
+        "id",
+        "group_id",
+        "query",
+        "candidate_id",
+        "passage",
+        "article_version",
+        "acl_scope",
+        "label",
+        "is_hard_negative",
+        "is_no_answer",
+        "hard_case_tag"
+      ]
+    },
+    "KNW-AI-02": {
+      "name": "Grounded Knowledge Article Proposal from Resolved Case",
+      "sources": [
+        {
+          "name": "Stack Overflow / StackExchange Public Dump (filtered technical QA)",
+          "url": "https://archive.org/details/stackexchange",
+          "version_or_snapshot": "2024-Q4 / checked 2026-12-23",
+          "license": "CC BY-SA 4.0",
+          "pii_status": "redacted_100_percent"
+        },
+        {
+          "name": "Odoo 18/19 Public Documentation (synthetic resolved case mapping)",
+          "url": "https://www.odoo.com/documentation/18.0/applications/productivity/knowledge.html",
+          "version_or_snapshot": "18.0 / checked 2026-12-23",
+          "license": "CC BY-NC-SA 3.0",
+          "pii_status": "public_non_pii"
+        }
+      ],
+      "group_split_key": "case_thread_id",
+      "split_ratio": { "train": 0.7, "val": 0.15, "test": 0.15 },
+      "min_requirements": {
+        "insufficient_or_conflicting_ratio_min": 0.2,
+        "hard_cases_rq05": [
+          "case_with_pii",
+          "failed_attempted_solution",
+          "expired_source_document",
+          "multi_customer_same_thread",
+          "unknown_root_cause"
+        ]
+      },
+      "required_fields": [
+        "id",
+        "group_id",
+        "case_id",
+        "case_status",
+        "source_text_redacted",
+        "draft_4_sections",
+        "citations",
+        "redaction_report",
+        "label_status",
+        "hard_case_tag"
+      ]
+    }
+  }
+}

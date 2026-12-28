@@ -3,4 +3,92 @@
               name="Knowledge"
               groups="group_knowledge_reader"
               sequence="25"/>
+
+    <record id="action_knowledge_articles" model="ir.actions.act_window">
+        <field name="name">Articles</field>
+        <field name="res_model">erp.knowledge.article</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_knowledge_article_search"/>
+    </record>
+    <menuitem id="menu_knowledge_articles"
+              name="Articles"
+              parent="menu_knowledge_root"
+              action="action_knowledge_articles"
+              sequence="10"/>
+
+    <record id="action_knowledge_topics" model="ir.actions.act_window">
+        <field name="name">Topics</field>
+        <field name="res_model">erp.knowledge.topic</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_knowledge_topic_search"/>
+    </record>
+    <menuitem id="menu_knowledge_topics"
+              name="Topics"
+              parent="menu_knowledge_root"
+              action="action_knowledge_topics"
+              groups="group_knowledge_editor"
+              sequence="20"/>
+
+    <record id="action_knowledge_versions" model="ir.actions.act_window">
+        <field name="name">Article Versions</field>
+        <field name="res_model">erp.knowledge.article.version</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_knowledge_version_search"/>
+    </record>
+    <menuitem id="menu_knowledge_versions"
+              name="Article Versions"
+              parent="menu_knowledge_root"
+              action="action_knowledge_versions"
+              sequence="30"/>
+
+    <record id="action_knowledge_reviews" model="ir.actions.act_window">
+        <field name="name">Review Requests</field>
+        <field name="res_model">erp.knowledge.review.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_knowledge_review_search"/>
+    </record>
+    <menuitem id="menu_knowledge_reviews"
+              name="Review Requests"
+              parent="menu_knowledge_root"
+              action="action_knowledge_reviews"
+              groups="group_knowledge_author"
+              sequence="40"/>
+
+    <record id="action_knowledge_tags" model="ir.actions.act_window">
+        <field name="name">Tags</field>
+        <field name="res_model">erp.knowledge.tag</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_knowledge_tag_search"/>
+    </record>
+    <menuitem id="menu_knowledge_tags"
+              name="Tags"
+              parent="menu_knowledge_root"
+              action="action_knowledge_tags"
+              sequence="50"/>
+
+    <record id="action_knowledge_references" model="ir.actions.act_window">
+        <field name="name">References</field>
+        <field name="res_model">erp.knowledge.reference</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_knowledge_reference_search"/>
+    </record>
+    <menuitem id="menu_knowledge_references"
+              name="References"
+              parent="menu_knowledge_root"
+              action="action_knowledge_references"
+              sequence="60"/>
+
+    <record id="action_knowledge_audit" model="ir.actions.act_window">
+        <field name="name">Audit Log</field>
+        <field name="res_model">erp.knowledge.audit.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_knowledge_audit_search"/>
+    </record>
+    <menuitem id="menu_knowledge_audit"
+              name="Audit Log"
+              parent="menu_knowledge_root"
+              action="action_knowledge_audit"
+              groups="group_knowledge_manager"
+              sequence="70"/>
+
 </odoo>
