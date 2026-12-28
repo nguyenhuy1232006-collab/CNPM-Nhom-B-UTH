@@ -1,6 +1,5 @@
 from odoo import api, fields, models, _
-from odoo.exceptions import UserError, ValidationError
-
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 class ErpKnowledgeArticleLink(models.Model):
     _name = 'erp.knowledge.article.link'
@@ -199,18 +198,24 @@ class ErpKnowledgeArchiveRequest(models.Model):
     )
 
     def action_approve(self, decision_reason=''):
+        if not self.env.user.has_group('erp_knowledge_student.group_knowledge_editor'):
+            raise AccessError(_('Only Editors can approve archive requests.'))
         for rec in self:
             if rec.state != 'pending':
                 raise UserError(_('Only pending archive requests can be approved.'))
             if rec.requester_id.id == self.env.user.id:
                 raise UserError(_('Requester cannot approve their own archive request.'))
+            if rec.article_id.owner_id and rec.article_id.owner_id.id == self.env.user.id:
+                raise UserError(_('Article author cannot approve their own archive request.'))
+            if rec.version_id != rec.article_id.current_version_id:
+                raise UserError(_('Version conflict: the article version has changed since this request was created.'))
             rec.write({
                 'state': 'approved',
                 'decider_id': self.env.user.id,
                 'decision_reason': decision_reason,
                 'decided_at': fields.Datetime.now(),
             })
-            rec.article_id.write({
+            rec.article_id._set_workflow_values({
                 'state': 'archived',
                 'archived_at': fields.Datetime.now(),
                 'archive_reason': rec.reason,
