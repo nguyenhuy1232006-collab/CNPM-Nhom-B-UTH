@@ -1,0 +1,18 @@
+FROM odoo:19.0
+
+USER root
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3-venv \
+    && rm -rf /var/lib/apt/lists/* \
+    && python3 -m venv --system-site-packages /opt/odoo-venv
+
+COPY requirements-odoo.txt /tmp/requirements-odoo.txt
+
+RUN /opt/odoo-venv/bin/pip install --no-cache-dir -r /tmp/requirements-odoo.txt \
+    && rm /tmp/requirements-odoo.txt
+
+ENV PATH="/opt/odoo-venv/bin:${PATH}"
+ENV PYTHONPATH="/opt/odoo-venv/lib/python3.12/site-packages:${PYTHONPATH}"
+
+USER odoo
