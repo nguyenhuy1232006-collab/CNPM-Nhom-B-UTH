@@ -46,3 +46,9 @@ Nhập Master Password, chọn định dạng zip (includes filestore) -> bấm 
 Truy cập http://localhost:8069/web/database/manager.
 Bấm Restore Database.
 Nhập Master Password, chọn file .zip đã backup, đặt tên Database Name mới -> bấm Continue.
+
+### Chạy automated tests (`OD-18` - `TestKnowledgeCore`)
+
+```powershell
+docker compose exec web odoo --db_host=db --db_user=odoo --db_password=odoo --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons -d test_od18 -u erp_knowledge_student --http-port=8070 --test-enable --test-tags /erp_knowledge_student:TestKnowledgeCore --stop-after-init --without-demo=True
+```
