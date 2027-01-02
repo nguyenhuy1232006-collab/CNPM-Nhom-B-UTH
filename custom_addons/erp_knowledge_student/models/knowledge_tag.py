@@ -40,9 +40,9 @@ class KnowledgeTag(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        if not self.env.user.has_group(
-            "erp_knowledge_student.group_knowledge_editor"
-        ):
+        if not self.env.su and not self.env.user.has_group(
+    "erp_knowledge_student.group_knowledge_editor"
+):
             raise AccessError("Only Editors or Managers can create tags.")
 
         prepared = []
@@ -59,9 +59,9 @@ class KnowledgeTag(models.Model):
         return super().create(prepared)
 
     def write(self, vals):
-        if not self.env.user.has_group(
-            "erp_knowledge_student.group_knowledge_editor"
-        ):
+        if not self.env.su and not self.env.user.has_group(
+    "erp_knowledge_student.group_knowledge_editor"
+):
             raise AccessError("Only Editors or Managers can update tags.")
 
         if "company_id" in vals:
