@@ -202,7 +202,7 @@
                         </page>
                         <page string="Review">
                             <field name="review_reason" readonly="1"/>
-                            <field name="snapshot_hash" readonly="1"/>
+                            <field name="snapshot_hash" readonly="1" invisible="not snapshot_hash"/>
                         </page>
                     </notebook>
                 </sheet>
