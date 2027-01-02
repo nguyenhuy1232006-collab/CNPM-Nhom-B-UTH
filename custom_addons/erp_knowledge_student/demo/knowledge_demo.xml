@@ -1,4 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data noupdate="1">
+        <!-- Demo Topics (sub-topics) -->
+        <record id="demo_topic_erp_ops" model="erp.knowledge.topic">
+            <field name="name">ERP Operations</field>
+            <field name="code">ERP_OPS</field>
+            <field name="description">Day-to-day Odoo ERP operational procedures.</field>
+            <field name="parent_id" ref="topic_it_support"/>
+            <field name="sequence">25</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="demo_topic_onboarding" model="erp.knowledge.topic">
+            <field name="name">New Hire Onboarding</field>
+            <field name="code">ONBOARDING</field>
+            <field name="description">Checklists and guides for new team members.</field>
+            <field name="parent_id" ref="topic_hr_policy"/>
+            <field name="sequence">35</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <!-- Demo Tag -->
+        <record id="demo_tag_odoo19" model="erp.knowledge.tag">
+            <field name="name">Odoo 19</field>
+            <field name="code">ODOO19</field>
+            <field name="description">Specific to Odoo 19 workflows and UI.</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <!-- Demo Source Case (AI-02 Adapter) -->
+        <record id="demo_source_case_01" model="erp.knowledge.source.case">
+            <field name="name">Cannot access Knowledge menu after role update</field>
+            <field name="source_system">helpdesk_demo</field>
+            <field name="source_model">helpdesk.ticket</field>
+            <field name="source_record_id">HD-2027-001</field>
+            <field name="source_data_version">v1</field>
+            <field name="business_key">HD-2027-001-V1</field>
+            <field name="department_key">IT</field>
+            <field name="department_name_snapshot">IT Support</field>
+            <field name="owner_id" ref="base.user_admin"/>
+            <field name="assignee_id" ref="base.user_admin"/>
+            <field name="closed" eval="True"/>
+            <field name="outcome_confirmed" eval="True"/>
+            <field name="confirmed_result">User needed Knowledge Reader group and browser refresh.</field>
+            <field name="publish_permission" eval="True"/>
+            <field name="contains_personal_data" eval="False"/>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <!-- Demo Source Case Note -->
+        <record id="demo_source_case_01_note_01" model="erp.knowledge.source.case.note">
+            <field name="source_case_id" ref="demo_source_case_01"/>
+            <field name="sequence">10</field>
+            <field name="note_type">confirmed_step</field>
+            <field name="content">Assigned group_knowledge_reader to user account and verified menu visibility.</field>
+            <field name="author_name_snapshot">Admin</field>
+            <field name="source_data_version">v1</field>
+            <field name="is_redacted" eval="False"/>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
     </data>
 </odoo>

@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ========================================================= -->
+    <!-- 1. Article Link (erp.knowledge.article.link)              -->
+    <!-- ========================================================= -->
+    <record id="view_knowledge_article_link_list" model="ir.ui.view">
+        <field name="name">erp.knowledge.article.link.list</field>
+        <field name="model">erp.knowledge.article.link</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="source_article_id"/>
+                <field name="target_type"/>
+                <field name="target_article_id"/>
+                <field name="relation_type"/>
+                <field name="active"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_knowledge_article_link_form" model="ir.ui.view">
+        <field name="name">erp.knowledge.article.link.form</field>
+        <field name="model">erp.knowledge.article.link</field>
+        <field name="arch" type="xml">
+            <form string="Article Link">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="source_article_id"/>
+                            <field name="relation_type"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="target_type"/>
+                            <field name="target_article_id"/>
+                            <field name="target_model"/>
+                            <field name="target_res_id"/>
+                            <field name="target_url"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ========================================================= -->
+    <!-- 2. Feedback (erp.knowledge.feedback)                      -->
+    <!-- ========================================================= -->
+    <record id="view_knowledge_feedback_list" model="ir.ui.view">
+        <field name="name">erp.knowledge.feedback.list</field>
+        <field name="model">erp.knowledge.feedback</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="article_id"/>
+                <field name="version_id"/>
+                <field name="user_id"/>
+                <field name="is_helpful"/>
+                <field name="feedback_at"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_knowledge_feedback_form" model="ir.ui.view">
+        <field name="name">erp.knowledge.feedback.form</field>
+        <field name="model">erp.knowledge.feedback</field>
+        <field name="arch" type="xml">
+            <form string="Article Feedback">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="article_id"/>
+                            <field name="version_id"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group>
+                            <field name="is_helpful"/>
+                            <field name="feedback_at"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Reason / Comment">
+                        <field name="reason" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ========================================================= -->
+    <!-- 3. Archive Request (erp.knowledge.archive.request)        -->
+    <!-- ========================================================= -->
+    <record id="view_knowledge_archive_request_list" model="ir.ui.view">
+        <field name="name">erp.knowledge.archive.request.list</field>
+        <field name="model">erp.knowledge.archive.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="article_id"/>
+                <field name="version_id"/>
+                <field name="requester_id"/>
+                <field name="state"/>
+                <field name="requested_at"/>
+                <field name="decider_id"/>
+                <field name="decided_at"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_knowledge_archive_request_form" model="ir.ui.view">
+        <field name="name">erp.knowledge.archive.request.form</field>
+        <field name="model">erp.knowledge.archive.request</field>
+        <field name="arch" type="xml">
+            <form string="Archive Request">
+                <header>
+                    <button name="action_approve"
+                            type="object"
+                            string="Approve"
+                            class="btn-primary"
+                            groups="erp_knowledge_student.group_knowledge_editor"
+                            invisible="state != 'pending'"/>
+                    <button name="action_reject"
+                            type="object"
+                            string="Reject"
+                            groups="erp_knowledge_student.group_knowledge_editor"
+                            invisible="state != 'pending'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,approved,rejected,cancelled"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="article_id"/>
+                            <field name="version_id"/>
+                            <field name="replacement_article_id"/>
+                            <field name="requester_id"/>
+                            <field name="requested_at"/>
+                        </group>
+                        <group>
+                            <field name="decider_id"/>
+                            <field name="decided_at"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Archive Reason">
+                        <field name="reason" nolabel="1"/>
+                    </group>
+                    <group string="Decision Reason">
+                        <field name="decision_reason" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ========================================================= -->
+    <!-- 4. Source Case (erp.knowledge.source.case)                -->
+    <!-- ========================================================= -->
+    <record id="view_knowledge_source_case_list" model="ir.ui.view">
+        <field name="name">erp.knowledge.source.case.list</field>
+        <field name="model">erp.knowledge.source.case</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="business_key"/>
+                <field name="source_system"/>
+                <field name="source_model"/>
+                <field name="owner_id"/>
+                <field name="closed"/>
+                <field name="outcome_confirmed"/>
+                <field name="publish_permission"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_knowledge_source_case_form" model="ir.ui.view">
+        <field name="name">erp.knowledge.source.case.form</field>
+        <field name="model">erp.knowledge.source.case</field>
+        <field name="arch" type="xml">
+            <form string="Source Case">
+                <sheet>
+                    <group>
+                        <group string="Identification">
+                            <field name="name"/>
+                            <field name="business_key"/>
+                            <field name="source_system"/>
+                            <field name="source_model"/>
+                            <field name="source_record_id"/>
+                            <field name="source_data_version"/>
+                        </group>
+                        <group string="Ownership &amp; Flags">
+                            <field name="department_key"/>
+                            <field name="department_name_snapshot"/>
+                            <field name="owner_id"/>
+                            <field name="assignee_id"/>
+                            <field name="closed"/>
+                            <field name="outcome_confirmed"/>
+                            <field name="publish_permission"/>
+                            <field name="contains_personal_data"/>
+                            <field name="cutoff"/>
+                            <field name="last_synced_at"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Confirmed Result">
+                        <field name="confirmed_result" nolabel="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Notes">
+                            <field name="note_ids">
+                                <list>
+                                    <field name="sequence"/>
+                                    <field name="note_type"/>
+                                    <field name="content"/>
+                                    <field name="author_name_snapshot"/>
+                                    <field name="is_redacted"/>
+                                    <field name="source_timestamp"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
