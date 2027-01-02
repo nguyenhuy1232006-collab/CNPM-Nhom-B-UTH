@@ -1,8 +1,10 @@
 {
-  "manifest_version": "1.0.0",
+  "manifest_version": "1.1.0",
   "gate": "G1",
-  "card": "OD-19",
+  "card": "OD-27",
+  "previous_card": "OD-19",
   "created_date": "2026-12-23",
+  "updated_date": "2027-01-02",
   "compliance": ["DATA-01", "DATA-02", "DATA-03", "DATA-04", "LOCAL-01"],
   "normalization": "UTF-8 NFC",
   "fixed_seed": 42,
@@ -16,21 +18,25 @@
           "url": "https://microsoft.github.io/msmarco/",
           "version_or_snapshot": "v1.1 / checked 2026-12-23",
           "license": "MIT / Microsoft Research Data License (non-commercial research)",
-          "pii_status": "public_non_pii_plus_redacted_synthetic"
+          "pii_status": "public_non_pii_plus_redacted_synthetic",
+          "sha256": "TODO_DOWNLOAD_AND_HASH"
         },
         {
           "name": "BEIR Benchmark (FiQA / SciFact / NFCorpus)",
           "url": "https://github.com/beir-cellar/beir",
           "version_or_snapshot": "v2.0 / checked 2026-12-23",
           "license": "Apache-2.0",
-          "pii_status": "public_non_pii"
+          "pii_status": "public_non_pii",
+          "sha256": "TODO_DOWNLOAD_AND_HASH"
         },
         {
           "name": "Vietnamese Public Documentation & Internal Synthetic Knowledge Base (no PII)",
           "url": "https://www.odoo.com/documentation/18.0/",
           "version_or_snapshot": "v1.0 / checked 2026-12-23",
           "license": "Internal project dataset / CC BY-NC-SA 3.0 (reference docs)",
-          "pii_status": "public_non_pii_and_synthetic_no_pii"
+          "pii_status": "public_non_pii_and_synthetic_no_pii",
+          "sample_file": "ai/data/samples/sample_ai01.jsonl",
+          "sha256": "5F286BDB23474B055D69977C56B6AD02991872A16FAAA1829527DA56D860BBBA"
         }
       ],
       "group_split_key": "query_source_id",
@@ -69,14 +75,17 @@
           "url": "https://archive.org/details/stackexchange",
           "version_or_snapshot": "2024-Q4 / checked 2026-12-23",
           "license": "CC BY-SA 4.0",
-          "pii_status": "redacted_100_percent"
+          "pii_status": "redacted_100_percent",
+          "sha256": "TODO_DOWNLOAD_AND_HASH"
         },
         {
           "name": "Odoo 18/19 Public Documentation (synthetic resolved case mapping)",
           "url": "https://www.odoo.com/documentation/18.0/applications/productivity/knowledge.html",
           "version_or_snapshot": "18.0 / checked 2026-12-23",
           "license": "CC BY-NC-SA 3.0",
-          "pii_status": "public_non_pii"
+          "pii_status": "public_non_pii",
+          "sample_file": "ai/data/samples/sample_ai02.jsonl",
+          "sha256": "1272F55EEB8B454B628DC4710A976FC465DFD3BAB2E5B88152A1354C470C9BE7"
         }
       ],
       "group_split_key": "case_thread_id",
